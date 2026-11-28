@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# my-blog-space
 
-## Getting Started
+基于 Next.js 的个人博客系统，支持 Markdown 文章渲染、分类管理与私有文章。
 
-First, run the development server:
+## 功能特性
+
+- Markdown 文章渲染（marked + shiki 代码高亮 + DOMPurify 安全过滤）
+- LRU 缓存 Markdown 转 HTML 结果，优化预获取性能
+- 博客分类与私有文章
+- 虚拟列表与时间线组件，优化长列表渲染
+- Docker 部署支持
+
+## 技术栈
+
+Next.js 14 · React 18 · TypeScript · Ant Design 5 · Tailwind CSS · marked · shiki · lru-cache · SWR · Docker
+
+## 快速开始
+
+环境要求：Node.js >= 20，pnpm >= 9.4
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开 http://localhost:3000 查看。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 构建与部署
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+pnpm build
+pnpm start   # 生产环境，默认 9090 端口
+```
